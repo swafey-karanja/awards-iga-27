@@ -20,9 +20,9 @@ const TimelineItemBelow: React.FC<{ item: TimelineItem }> = ({ item }) => {
 
       {/* Content box */}
       <div className="p-1 duration-300 w-[90%] ">
-        <h3 className="font-bold text-white mb-1 text-center">
+        <h4 className="font-bold text-white mb-1 text-center">
           {item.title}
-        </h3>
+        </h4>
         {item.description && (
           <p className="text-gray-400 text-sm mt-1 text-center">
             {item.description}
@@ -42,9 +42,9 @@ const TimelineItemAbove: React.FC<{ item: TimelineItem }> = ({ item }) => {
 
       {/* Content box */}
       <div className="rounded-lg p-1 transition-shadow duration-300">
-        <h3 className="font-bold text-white mb-1 text-center">
+        <h4 className="font-bold text-white mb-1 text-center">
           {item.title}
-        </h3>
+        </h4>
         {item.description && (
           <p className="text-gray-400 text-sm mt-1 text-center">
             {item.description}
@@ -80,12 +80,12 @@ const Timeline: React.FC = () => {
   const totalItems = timelineData.length;
 
   return (
-    <div className="hidden md:block w-full py-8 sm:py-12 md:py-56 ml-20">
+    <div className="hidden xl:block w-full px-32 py-56">
       {/* Desktop Timeline */}
 
       <div className="relative">
         {/* Main horizontal timeline line - spans full width */}
-        <div className="absolute left-0 right-0 top-1/2 h-1 bg-linear-to-r from-gold-600 via-gold-500 to-gold-600 transform -translate-y-1/2 w-[90%]"></div>
+        <div className="absolute left-0 right-0 top-1/2 h-1 bg-linear-to-r from-gold-600 via-gold-500 to-gold-600 transform -translate-y-1/2"></div>
 
         <div className="relative flex">
           {timelineData.map((item, index) => {
@@ -96,7 +96,7 @@ const Timeline: React.FC = () => {
             if (totalItems === 1) {
               leftPosition = 50;
             } else {
-              leftPosition = (index / (totalItems - 1)) * 90;
+              leftPosition = (index / (totalItems - 1)) * 100;
             }
 
             return (

@@ -30,7 +30,11 @@ const cardVariants: Variants = {
 
 // ── Component ────────────────────────────────────────────────────────────────
 
-const AwardsCategories: React.FC = () => {
+const AwardsCategories = ({
+  initialCategories,
+}: {
+  initialCategories?: AwardCategory[];
+}) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [selectedAwardsCategory, setSelectedAwardsCategory] =
     useState<AwardCategory | null>(null);
@@ -40,7 +44,7 @@ const AwardsCategories: React.FC = () => {
     isLoading,
     error: fetchError,
     refetch,
-  } = useAwardsCategories();
+  } = useAwardsCategories(initialCategories);
 
   const handleCardClick = (awardsCategory: AwardCategory) => {
     setSelectedAwardsCategory(awardsCategory);

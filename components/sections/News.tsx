@@ -216,7 +216,7 @@ const NewsSection: React.FC = () => {
                           href={post.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-gold-500 font-semibold text-sm flex items-center hover:text-gold-400 transition-colors"
+                          className="text-gold-500 font-semibold text-sm flex items-center py-1 hover:text-gold-400 transition-colors"
                         >
                           Read article <ArrowRight className="w-4 h-4 ml-2" />
                         </a>

@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 
 const VotingClosed = () => {
@@ -11,12 +13,12 @@ const VotingClosed = () => {
           <div className="circle-3"></div>
         </div>
 
-        <div className="text-center animate-fade-in relative z-10">
+        <div className="text-center animate-fade-in relative z-10 px-4">
           <div className="inline-block">
             {/* Small badge */}
             <div className="mb-4 animate-slide-down">
               <span className="inline-block px-4 py-1 bg-gold-400/10 border border-gold-600/30 rounded-full text-sm font-medium text-gold-300">
-                2026 Awards
+                2027 Awards
               </span>
             </div>
 
@@ -36,7 +38,7 @@ const VotingClosed = () => {
 
             {/* Subtitle */}
             <p className="text-lg text-gold-300 animate-fade-in-delayed">
-              Thank you for your participation
+             Voting will open in 2027. Stay tuned!
             </p>
           </div>
         </div>

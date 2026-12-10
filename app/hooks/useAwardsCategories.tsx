@@ -11,9 +11,13 @@ interface UseAwardsCategoriesState {
   refetch: () => void;
 }
 
-export function useAwardsCategories(): UseAwardsCategoriesState {
-  const [categories, setCategories] = useState<AwardCategory[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+/** Uses the categories the server already loaded; fetches them only if there are none. */
+export function useAwardsCategories(
+  initialCategories: AwardCategory[] = [],
+): UseAwardsCategoriesState {
+  const hasInitial = initialCategories.length > 0;
+  const [categories, setCategories] = useState<AwardCategory[]>(initialCategories);
+  const [isLoading, setIsLoading] = useState(!hasInitial);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -35,8 +39,8 @@ export function useAwardsCategories(): UseAwardsCategoriesState {
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!hasInitial) load();
+  }, [load, hasInitial]);
 
   return { categories, isLoading, error, refetch: load };
 }

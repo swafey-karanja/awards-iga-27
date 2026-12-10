@@ -13,9 +13,11 @@ const poppins = Poppins({
 });
 
 export interface Sponsor {
-  name: string;
-  /** Path under /public, e.g. "/sponsors/acme.png". Leave empty for an open slot. */
+  /** Company name. Leave the whole entry as {} for an open "Your brand here" slot. */
+  name?: string;
+  /** Path under /public, e.g. "/sponsors/acme.png". While empty, the name shows instead. */
   logo?: string;
+  /** Sponsor's website, opened in a new tab. */
   url?: string;
 }
 
@@ -24,28 +26,41 @@ export interface SponsorTier {
   sponsors: Sponsor[];
 }
 
-// PLACEHOLDER: 2027 sponsors. Add logos to /public/sponsors and fill these in.
+/**
+ * EXAMPLES ONLY: these companies are not confirmed sponsors. Replace before launch.
+ *
+ * To add a logo:
+ *   1. Put the file in public/sponsors, e.g. public/sponsors/sportpesa.png
+ *   2. Set logo to its path without "public", e.g. logo: "/sponsors/sportpesa.png"
+ */
 export const sponsorTiers: SponsorTier[] = [
-  { tier: "Headline Partner", sponsors: [{ name: "Headline partner" }] },
+  {
+    tier: "Headline Partner",
+    sponsors: [{ name: "SportPesa", logo: "/sponsors/sportpesa.png", url: "https://www.sportpesa.com" }],
+  },
   {
     tier: "Gold Sponsors",
-    sponsors: [{ name: "Gold sponsor" }, { name: "Gold sponsor" }, { name: "Gold sponsor" }],
+    sponsors: [
+      { name: "Betika", logo: "/sponsors/betika.png", url: "https://www.betika.com" },
+      { name: "SportyBet", logo: "/sponsors/sportybet.png", url: "https://www.sportybet.com" },
+      { name: "betPawa", logo: "/sponsors/betpawa.png", url: "https://www.betpawa.com" },
+    ],
   },
   {
     tier: "Partners",
     sponsors: [
-      { name: "Partner" },
-      { name: "Partner" },
-      { name: "Partner" },
-      { name: "Partner" },
-      { name: "Partner" },
-      { name: "Partner" },
+      { name: "OdiBets", logo: "/sponsors/odibets.png", url: "https://www.odibets.com" },
+      { name: "22Bet", logo: "/sponsors/22bet.png", url: "https://www.22bet.com" },
+      { name: "1xBet", logo: "/sponsors/1xbet.png", url: "https://www.1xbet.com" },
+      { name: "Mozzartbet", logo: "/sponsors/mozzartbet.png", url: "https://www.mozzartbet.com" },
+      { name: "Bet9ja", logo: "/sponsors/bet9ja.png", url: "https://www.bet9ja.com" },
+      {}, // open slot
     ],
   },
 ];
 
 // PLACEHOLDER: where "Become a sponsor" should go (mailto: or a page).
-export const SPONSOR_ENQUIRY_URL = "#";
+export const SPONSOR_ENQUIRY_URL = "https://igasummit.com/sponsorship-opportunities";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -68,23 +83,38 @@ const cellHeight: Record<number, string> = {
   2: "h-24 sm:h-28",
 };
 
-const logoBox: Record<number, string> = {
-  0: "h-20 w-64 sm:h-24 sm:w-80",
-  1: "h-14 w-40",
-  2: "h-10 w-28",
+// Width of each tier's logo area, so next/image serves a sharp enough file.
+const logoSizes: Record<number, string> = {
+  0: "70vw",
+  1: "(max-width: 640px) 70vw, 25vw",
+  2: "(max-width: 640px) 35vw, (max-width: 1024px) 25vw, 12vw",
+};
+
+// Size of the company name shown while a sponsor has no logo yet.
+const nameSize: Record<number, string> = {
+  0: "text-3xl sm:text-4xl",
+  1: "text-xl sm:text-2xl",
+  2: "text-base",
 };
 
 function SponsorCell({ sponsor, level }: { sponsor: Sponsor; level: number }) {
   const inner = sponsor.logo ? (
-    <div className={`relative ${logoBox[level]}`}>
+    // Logos fill 70% of the box they sit in, keeping their own proportions.
+    <div className="relative h-[60%] w-[60%]">
       <Image
         src={sponsor.logo}
-        alt={sponsor.name}
+        alt={sponsor.name ?? ""}
         fill
-        sizes="320px"
-        className="object-contain opacity-70 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+        sizes={logoSizes[level]}
+        className="object-contain opacity-70 transition-all duration-500 group-hover:opacity-100"
       />
     </div>
+  ) : sponsor.name ? (
+    <span
+      className={`${poppins.className} ${nameSize[level]} font-semibold text-neutral-400 transition-colors group-hover:text-gold-400`}
+    >
+      {sponsor.name}
+    </span>
   ) : (
     <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-neutral-600 transition-colors group-hover:text-gold-500">
       {level === 2 ? "Your logo" : "Your brand here"}
@@ -151,7 +181,7 @@ export default function Sponsors() {
                 }`}
               >
                 {t.sponsors.map((s, i) => (
-                  <SponsorCell key={`${s.name}-${i}`} sponsor={s} level={Math.min(level, 2)} />
+                  <SponsorCell key={`${s.name ?? "open"}-${i}`} sponsor={s} level={Math.min(level, 2)} />
                 ))}
               </div>
             </motion.div>
@@ -170,6 +200,7 @@ export default function Sponsors() {
             Put your brand on Africa&rsquo;s biggest iGaming stage.
           </p>
           <a
+              target="_blank"
             href={SPONSOR_ENQUIRY_URL}
             className="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-gold-400"
           >

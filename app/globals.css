@@ -129,17 +129,26 @@ html.lenis body {
    .section            standard content section (black, padded)
    .section-container  the width every section's content is held to
    .section-hero       full-bleed hero (black, no padding)
+   .page-hero          55%-height hero for voting and nominations
    .section-panel      full-width black panel (status screens)
    .site-nav / .site-footer  page chrome                          */
 @layer components {
   .section {
-    @apply relative bg-(--site-background) px-4 py-20 sm:px-6 sm:py-16 lg:px-8;
+    @apply relative bg-(--site-background) px-4 py-12 sm:px-6 sm:py-16 lg:px-8;
   }
   .section-container {
-    @apply container max-w-[1400px] mx-auto;
+    @apply mx-auto w-full max-w-[1400px];
   }
   .section-hero {
     @apply relative overflow-hidden bg-(--site-background);
+  }
+  /* Voting and nominations hero: 55% of the screen height.
+     The top padding clears the fixed navbar. The minimum height keeps the
+     text readable on very short screens, such as a phone held sideways. */
+  .page-hero {
+    @apply pt-28 pb-6;
+    height: 55svh;
+    min-height: 20rem;
   }
   /* Tint laid over the hero background (video / image).
      Change the colour or the last number (opacity, 0 to 1) here. */

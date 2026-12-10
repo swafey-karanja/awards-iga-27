@@ -8,21 +8,21 @@ export const faqs: FAQItem[] = [
   {
     question: "What is iGaming AFRIKA Summit?",
     answer:
-      "iGaming AFRIKA Summit is Africa's mega gaming event, designed to unite the entire gaming industry players across the world in the stunning city of Nairobi, Kenya in May 2026. This being the inaugural edition of the summit, the event is set to be the largest event in the gaming industry in Africa.",
+      "iGaming AFRIKA Summit is Africa's mega gaming event, designed to unite the entire gaming industry players across the world in the stunning city of Nairobi, Kenya from 3rd to 6th May 2027. Following its inaugural edition in 2026, the summit returns as the largest event in the gaming industry in Africa.",
   },
   {
     question: "What are the scheduled days for the event?",
-    answer: "The iGaming AFRIKA Summit will be held from 4th to 6th May, 2026.",
+    answer: "The iGaming AFRIKA Summit 2027 will be held from 3rd to 6th May 2027. The iGA Summit Awards take place on 4th May 2027, starting at 18:30.",
   },
   {
-    question: "Where will the iGaming AFRIKA Summit 2026 be held?",
+    question: "Where will the iGaming AFRIKA Summit 2027 be held?",
     answer:
       "The summit is taking place in an impressive 3,300 square meter location at Sarit Expo Centre - Nairobi's largest expo centre giving exhibitors and attendees a massive ground to showcase their products, meet and connect with industry players.",
   },
   {
     question: "How do I get access to the iGaming AFRIKA Summit?",
     answer:
-      "You can access the IGA Summit website throught: https://summits.igamingafrika.com/ and https://www.igasummit.com/ once registration opens. You can sign up for our newsletter to receive updates about the summit.",
+      "You can access the IGA Summit website through: https://summits.igamingafrika.com/ and https://www.igasummit.com/ once registration opens. You can sign up for our newsletter to receive updates about the summit.",
   },
   {
     question: "What is the ticket policy if the event can’t go ahead?",
@@ -30,12 +30,12 @@ export const faqs: FAQItem[] = [
       "If the physical event cannot proceed for any reason, all ticket holders will have the option to transfer their ticket to a future event or receive a full refund in accordance with our ticketing terms and conditions.",
   },
   {
-    question: "Can i transfer my ticket if i can no longer attend?",
+    question: "Can I transfer my ticket if I can no longer attend?",
     answer:
       "Yes, if you are unable to attend, you may transfer your ticket to a substitute delegate at no additional cost. All substitution requests must be submitted via email through events@igamingafrika.com at least 48 hours before the event, including the names, job titles, and contact emails for both the registered and replacement delegates.",
   },
   {
-    question: "Will i have access to online delegates?",
+    question: "Will I have access to online delegates?",
     answer: "No. We will not have online delegates.",
   },
 ];
@@ -133,12 +133,9 @@ export const TICKETS_URL = "https://2027.igasummit.com/en/registration-form";
 export const eventDetails = {
   venue: "Hyatt Regency",
   city: "Nairobi, Kenya",
-  start: "21:30 Start",
-  email: "", // PLACEHOLDER: contact email
+  start: "18:30 Start",
+  email: "events@igasummit.com", // PLACEHOLDER: contact email
 };
-
-/** Footer credit. Leave `url` empty to show the name without a link. */
-export const siteCredit = { name: "Sebadam", url: "" };
 
 export const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/igasummit" },

@@ -20,12 +20,12 @@ const Navbar = () => {
 
   return (
     <nav className="site-nav" aria-label="Main">
-      <div className="section-container py-10 flex h-16 items-center justify-between gap-6">
+      <div className="section-container py-10 flex h-16 items-center justify-between gap-3 sm:gap-6">
         {/* Logo + links */}
         <div className="flex min-w-0 items-center gap-6">
           <NavLink href="/" className="shrink-0" onNavigate={() => setOpen(false)}>
             <Image
-              className="h-10 w-auto sm:h-11 md:h-18"
+              className="h-8 w-auto min-[375px]:h-10 sm:h-11 md:h-18"
               src="/Awards-logo-final.png"
               alt="iGA Summit Awards"
               width={160}
@@ -55,10 +55,10 @@ const Navbar = () => {
           <a
               target="_blank"
             href={TICKETS_URL}
-            className="inline-flex items-center gap-2 rounded-full bg-[#f5f0e6] px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-gold-300"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#f5f0e6] px-3 min-[375px]:px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-gold-300"
           >
             Get tickets
-            <ShoppingCart size={16} />
+            <ShoppingCart size={16} className="hidden min-[375px]:block" />
           </a>
           <button
             type="button"
@@ -84,7 +84,11 @@ const Navbar = () => {
             transition={{ duration: 0.25 }}
             className="section-container overflow-hidden xl:hidden"
           >
-            <ul className="border-t border-white/10 py-3">
+            {/* Scrolls on short screens, such as a phone held sideways */}
+            <ul
+              data-lenis-prevent
+              className="max-h-[calc(100svh-6.5rem)] overflow-y-auto border-t border-white/10 py-3"
+            >
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <NavLink

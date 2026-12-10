@@ -9,11 +9,11 @@ import {
   FaXTwitter,
   FaYoutube,
 } from "react-icons/fa6";
+import { MdAccessTime, MdEmail, MdLocationPin } from "react-icons/md";
 import NavLink from "./NavLink";
 import {
   eventDetails,
   navLinks,
-  siteCredit,
   socialLinks,
   TICKETS_URL,
 } from "@/lib/Appdata";
@@ -35,7 +35,7 @@ const icons = {
 } as const;
 
 const headingCls = `${poppins.className} mb-5 text-base font-medium text-white`;
-const linkCls = "text-sm text-neutral-400 transition-colors hover:text-gold-400";
+const linkCls = "inline-block py-1 text-sm text-neutral-400 transition-colors hover:text-gold-400";
 
 // Every section, in page order, then "Buy tickets".
 const footerNav = navLinks.filter((l) => l.href !== "/");
@@ -82,7 +82,7 @@ const Footer = () => (
       {/* Navigation */}
       <nav aria-label="Footer">
         <h2 className={headingCls}>Navigation</h2>
-        <ul className="grid grid-cols-2 gap-x-10 gap-y-4">
+        <ul className="grid grid-cols-2 gap-x-10 gap-y-1 md:grid-cols-1">
           {footerNav.map((link) => (
             <li key={link.href}>
               <NavLink href={link.href} className={linkCls}>
@@ -103,16 +103,21 @@ const Footer = () => (
         <h2 className={headingCls}>Event Details</h2>
         <address className="space-y-3 text-sm not-italic leading-relaxed text-neutral-400">
           {(eventDetails.venue || eventDetails.city) && (
-            <p>
-              {eventDetails.venue}
-              {eventDetails.venue && eventDetails.city && <br />}
-              {eventDetails.city}
-            </p>
+            <div className="flex gap-2">
+              <MdLocationPin size={24} className="shrink-0" />
+              <p>
+                {eventDetails.venue}
+                {eventDetails.venue && eventDetails.city && <br />}
+                {eventDetails.city}
+              </p>
+            </div>
+
           )}
-          {eventDetails.start && <p>{eventDetails.start}</p>}
+          {eventDetails.start && <p className="flex items-center gap-2"><MdAccessTime size={24} className="shrink-0" />{eventDetails.start}</p>}
           {eventDetails.email && (
-            <p>
-              <a href={`mailto:${eventDetails.email}`} className={linkCls}>
+            <p className="flex items-center gap-2">
+              <MdEmail size={24} className="shrink-0" />
+              <a target="_blank" href={`mailto:${eventDetails.email}`} className={linkCls}>
                 {eventDetails.email}
               </a>
             </p>

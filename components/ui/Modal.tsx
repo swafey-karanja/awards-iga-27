@@ -80,8 +80,8 @@ const Modal: React.FC<ModalProps> = ({ onClose, award }) => {
               {award.category_title}
             </h3>
             {sponsor && (
-              <p className="flex items-center gap-2.5 text-sm text-neutral-400">
-                <span>brought to you by</span>
+              <p className="flex flex-wrap items-center gap-2.5 text-sm text-neutral-400">
+                <span className="whitespace-nowrap">brought to you by</span>
                 <a
                   href={sponsor.url}
                   target="_blank"
