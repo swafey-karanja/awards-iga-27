@@ -105,7 +105,7 @@ export const timelineData: TimelineItem[] = [
  *   },
  */
 export const categorySponsors: Record<number, CategorySponsor> = {
-  2: { name: "1SPIN4WIN", logo: "/sponsors/1spin4win.webp", url: "https://www.1spin4win.com/" },
+  // 2: { name: "1SPIN4WIN", logo: "/sponsors/1spin4win.webp", url: "https://www.1spin4win.com/" },
 };
 
 /** Where the "Nominate Now" button in the category pop-up goes. */
@@ -117,12 +117,12 @@ export const NOMINATION_URL = "/awards";
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Event Info", href: "/#about" },
-  { label: "Programme", href: "/#schedule" },
+  // { label: "Programme", href: "/#schedule" },
   // { label: "Host", href: "/#mc" },
   { label: "Awards", href: "/#awards" },
   { label: "Gallery", href: "/#gallery" },
   // { label: "News", href: "/#news" },
-  { label: "Sponsors", href: "/#sponsors" },
+  // { label: "Sponsors", href: "/#sponsors" },
   { label: "FAQ", href: "/#faqs" },
 ];
 

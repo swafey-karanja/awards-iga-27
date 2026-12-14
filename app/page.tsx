@@ -3,10 +3,10 @@ import Hero from "@/components/sections/Hero";
 import Portfolio from "@/components/sections/AwardsCategories";
 import FAQs from "@/components/sections/FAQ";
 import NewsSection from "@/components/sections/News";
-import Schedule from "@/components/sections/Schedule";
+// import Schedule from "@/components/sections/Schedule";
 import Gallery from "@/components/sections/Gallery";
-import MC from "@/components/sections/MC";
-import Sponsors from "@/components/sections/Sponsors";
+// import MC from "@/components/sections/MC";
+// import Sponsors from "@/components/sections/Sponsors";
 import JsonLd from "@/components/JsonLd";
 import { fetchAwardsCategories } from "@/app/services/api";
 import { homeJsonLd, pageMetadata } from "@/lib/seo";
@@ -28,10 +28,10 @@ export default async function Home() {
       <JsonLd data={homeJsonLd(categories)} />
       <Hero />
       <About />
-      <Schedule />
-      <MC />
+      {/*<Schedule />*/}
+      {/*<MC />*/}
       <Portfolio initialCategories={categories} />
-        <Sponsors />
+        {/*<Sponsors />*/}
       <Gallery />
       <NewsSection />
       <FAQs />
