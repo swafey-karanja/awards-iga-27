@@ -8,9 +8,9 @@ const HeroBackground = () => (
       muted
       loop
       playsInline
-      className="w-full h-full object-cover opacity-40 relative"
+      className="w-full h-full object-cover opacity-30 relative"
     >
-      <source src="/background-pattern-video.mp4" type="video/mp4" />
+      <source src="https://res.cloudinary.com/odxuv15g/video/upload/v1797445780/WhatsApp_Video_2026-12-16_at_17.28.53_etpaqo.mp4" type="video/mp4" />
       <Image
         src="/fallback.webp"
         alt=""
